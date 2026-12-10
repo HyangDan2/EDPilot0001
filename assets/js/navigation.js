@@ -23,7 +23,7 @@
     button.addEventListener('click', () => {
       const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = theme;
-      save('mlstudy-theme', theme);
+      save('hd2-theme', theme);
       sync();
     });
     sync();
@@ -31,7 +31,7 @@
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
     let saved;
     try {
-      saved = localStorage.getItem('mlstudy-theme');
+      saved = localStorage.getItem('hd2-theme') || localStorage.getItem('mlstudy-theme');
     } catch (_) {}
     if (!['light', 'dark'].includes(saved)) {
       document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
